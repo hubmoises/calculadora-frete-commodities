@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreteAgro — Viabilidade Logística para o Agronegócio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">FreteAgro</span>
+      </div>
+      <nav class="nav">
+        <a href="#calculadora" class="nav-link">Calculadora</a>
+        <a href="#painel" class="nav-link">Painel</a>
+        <a href="#comparar" class="nav-link">Comparar Rotas</a>
+        <a href="#commodities" class="nav-link">Commodities</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">Sinop, Mato Grosso · Centro-Oeste</div>
+      <h1 class="hero-title">O frete come<br/><em>quanto</em> do seu lucro?</h1>
+      <p class="hero-sub">Calcule o custo real de cada viagem, compare rotas e acompanhe as commodities — tudo em um lugar.</p>
+      <a href="#calculadora" class="btn btn-primary">Calcular agora</a>
+    </div>
+    <div class="hero-bg-text">LOGÍSTICA</div>
+  </section>
+
+  <!-- CALCULADORA -->
+  <section class="section" id="calculadora">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Calculadora de Viagem</h2>
+        <p class="section-desc">Insira os dados da rota e veja o custo real em tempo real.</p>
+      </div>
+
+      <div class="calc-grid">
+        <!-- Formulário -->
+        <div class="card form-card">
+
+          <div class="form-block">
+            <p class="form-label-group">Rota</p>
+            <div class="preset-row" id="presets">
+              <button class="preset active" data-km="1400" data-dest="Porto de Miritituba (PA)">Miritituba</button>
+              <button class="preset" data-km="1100" data-dest="Porto de Itacoatiara (AM)">Itacoatiara</button>
+              <button class="preset" data-km="720" data-dest="Cuiabá (MT)">Cuiabá</button>
+              <button class="preset" data-km="1950" data-dest="Porto de Santos (SP)">Santos</button>
+              <button class="preset" data-km="880" data-dest="Rondonópolis (MT)">Rondonópolis</button>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="destino">Destino</label>
+                <input type="text" id="destino" value="Porto de Miritituba (PA)" />
+              </div>
+              <div class="field field-sm">
+                <label for="distancia">Distância (km)</label>
+                <input type="number" id="distancia" value="1400" min="1" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-block">
+            <p class="form-label-group">Caminhão e combustível</p>
+            <div class="field-row">
+              <div class="field">
+                <label for="tipo">Tipo de caminhão</label>
+                <select id="tipo">
+                  <option value="3.0">Bitrem (3,0 km/L)</option>
+                  <option value="2.5">Rodotrem (2,5 km/L)</option>
+                  <option value="3.5">Truck (3,5 km/L)</option>
+                  <option value="custom">Personalizado</option>
+                </select>
+              </div>
+              <div class="field field-sm">
+                <label for="consumo">Consumo (km/L)</label>
+                <input type="number" id="consumo" value="3.0" step="0.1" min="0.1" />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field field-sm">
+                <label for="diesel">Diesel (R$/L)</label>
+                <input type="number" id="diesel" value="6.20" step="0.01" min="0" />
+              </div>
+              <div class="field field-sm">
+                <label for="carga">Carga (ton)</label>
+                <input type="number" id="carga" value="45" min="1" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-block">
+            <p class="form-label-group">Outros custos</p>
+            <div class="field-row">
+              <div class="field field-sm">
+                <label for="pedagio">Pedágios (R$)</label>
+                <input type="number" id="pedagio" value="850" min="0" />
+              </div>
+              <div class="field field-sm">
+                <label for="motorista">Motorista (R$)</label>
+                <input type="number" id="motorista" value="1200" min="0" />
+              </div>
+              <div class="field field-sm">
+                <label for="outros">Outros (R$)</label>
+                <input type="number" id="outros" value="400" min="0" />
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Resultado -->
+        <div class="result-panel">
+          <div class="result-header">
+            <span class="result-route" id="result-route">Sinop → Miritituba</span>
+            <span class="result-date" id="result-date"></span>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <span class="metric-label">Litros necessários</span>
+              <span class="metric-value" id="r-litros">467</span>
+              <span class="metric-unit">L</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Custo combustível</span>
+              <span class="metric-value" id="r-comb">R$ 2.893</span>
+            </div>
+            <div class="metric-card highlight">
+              <span class="metric-label">Total da viagem</span>
+              <span class="metric-value" id="r-total">R$ 5.343</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Por tonelada</span>
+              <span class="metric-value" id="r-ton">R$ 119</span>
+              <span class="metric-unit">/ton</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Por km</span>
+              <span class="metric-value" id="r-km">R$ 3,82</span>
+              <span class="metric-unit">/km</span>
+            </div>
+            <div class="metric-card alert-card">
+              <span class="metric-label">% da saca de soja</span>
+              <span class="metric-value" id="r-pct">—</span>
+              <span class="metric-unit">por ton</span>
+            </div>
+          </div>
+
+          <div class="breakdown">
+            <div class="breakdown-row"><span>Combustível</span><span id="b-comb">—</span></div>
+            <div class="breakdown-row"><span>Pedágios</span><span id="b-ped">—</span></div>
+            <div class="breakdown-row"><span>Motorista</span><span id="b-mot">—</span></div>
+            <div class="breakdown-row"><span>Outros custos</span><span id="b-out">—</span></div>
+            <div class="breakdown-row total"><span>Total</span><span id="b-total">—</span></div>
+          </div>
+
+          <div class="result-actions">
+            <button class="btn btn-primary" onclick="salvarViagem()">Salvar viagem</button>
+            <button class="btn btn-outline" onclick="exportarPDF()">Exportar PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARAR ROTAS -->
+  <section class="section section-dark" id="comparar">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Comparar Rotas</h2>
+        <p class="section-desc">Compare até 3 rotas lado a lado para decidir o melhor escoamento.</p>
+      </div>
+      <div id="comparativo-grid" class="comparativo-grid">
+        <!-- Gerado por JS -->
+      </div>
+      <button class="btn btn-outline" onclick="abrirModalComparacao()" style="margin-top:1.5rem">+ Adicionar rota para comparar</button>
+    </div>
+  </section>
+
+  <!-- PAINEL DE VIAGENS SALVAS -->
+  <section class="section" id="painel">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Painel de Viagens</h2>
+        <p class="section-desc">Histórico de cálculos salvos — gerencie e exporte quando quiser.</p>
+      </div>
+      <div id="painel-vazio" class="painel-vazio">
+        <p>Nenhuma viagem salva ainda.<br/>Use a calculadora acima e clique em <strong>Salvar viagem</strong>.</p>
+      </div>
+      <div id="painel-lista" class="painel-lista"></div>
+    </div>
+  </section>
+
+  <!-- COMMODITIES -->
+  <section class="section section-dark" id="commodities">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Cotações de Referência</h2>
+        <p class="section-desc">Use para calcular o impacto do frete sobre o valor da safra.</p>
+      </div>
+      <div class="commodities-grid">
+        <div class="commodity-card" data-commodity="soja">
+          <div class="commodity-icon">🌱</div>
+          <div class="commodity-info">
+            <span class="commodity-name">Soja</span>
+            <span class="commodity-price" id="price-soja">R$ 130,00/sc</span>
+          </div>
+          <input type="number" class="commodity-input" id="input-soja" value="130" step="0.5" oninput="atualizarCommodity('soja', this.value)" />
+        </div>
+        <div class="commodity-card" data-commodity="milho">
+          <div class="commodity-icon">🌽</div>
+          <div class="commodity-info">
+            <span class="commodity-name">Milho</span>
+            <span class="commodity-price" id="price-milho">R$ 62,00/sc</span>
+          </div>
+          <input type="number" class="commodity-input" id="input-milho" value="62" step="0.5" oninput="atualizarCommodity('milho', this.value)" />
+        </div>
+        <div class="commodity-card" data-commodity="algodao">
+          <div class="commodity-icon">☁</div>
+          <div class="commodity-info">
+            <span class="commodity-name">Algodão</span>
+            <span class="commodity-price" id="price-algodao">R$ 130,00/@</span>
+          </div>
+          <input type="number" class="commodity-input" id="input-algodao" value="130" step="0.5" oninput="atualizarCommodity('algodao', this.value)" />
+        </div>
+      </div>
+      <div class="impacto-frete" id="impacto-frete">
+        <!-- Gerado por JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="logo-text">FreteAgro</span>
+      <span class="footer-desc">Calculadora de viabilidade logística · Sinop, MT</span>
+      <a href="https://github.com/" target="_blank" class="footer-link">GitHub</a>
+    </div>
+  </footer>
+
+  <!-- MODAL COMPARAÇÃO -->
+  <div class="modal-overlay" id="modal-overlay" onclick="fecharModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h3 class="modal-title">Adicionar rota para comparação</h3>
+      <div class="field"><label>Destino</label><input type="text" id="m-destino" placeholder="Ex: Porto de Santos (SP)" /></div>
+      <div class="field-row">
+        <div class="field field-sm"><label>Distância (km)</label><input type="number" id="m-km" value="1000" /></div>
+        <div class="field field-sm"><label>Diesel (R$/L)</label><input type="number" id="m-diesel" value="6.20" step="0.01" /></div>
+      </div>
+      <div class="field-row">
+        <div class="field field-sm"><label>Consumo (km/L)</label><input type="number" id="m-consumo" value="3.0" step="0.1" /></div>
+        <div class="field field-sm"><label>Carga (ton)</label><input type="number" id="m-carga" value="45" /></div>
+      </div>
+      <div class="field-row">
+        <div class="field field-sm"><label>Pedágios (R$)</label><input type="number" id="m-pedagio" value="0" /></div>
+        <div class="field field-sm"><label>Motorista (R$)</label><input type="number" id="m-motorista" value="1200" /></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="adicionarComparacao()">Adicionar</button>
+        <button class="btn btn-outline" onclick="fecharModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/calc.js"></script>
+  <script src="js/painel.js"></script>
+  <script src="js/comparar.js"></script>
+  <script src="js/commodities.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
