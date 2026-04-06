@@ -36,12 +36,13 @@ frete-agro/
 ---
 
 ## 🚀 Como rodar
+🔗 Ou acesse direto sem instalar: [freteagro.vercel.app](https://freteagro.vercel.app)
 
 Não precisa de servidor, framework ou instalação.
 
 1. Clone o repositório:
    ```bash
-   git clone https://github.com/seu-usuario/frete-agro.git
+   git clone https://github.com/hubmoises/freteagro
    ```
 2. Abra o arquivo `index.html` no navegador — ou use a extensão **Live Server** no VS Code para hot reload.
 
@@ -95,10 +96,14 @@ Custo por km        = Total ÷ Distância
 
 ## 👤 Autor
 
-Desenvolvido por **[moises da silva melo]** como projeto de portfólio.
+Desenvolvido por **moises da silva melo** como projeto de portfólio.
 
 > *"Em Sinop, o frete é o que mais come o lucro do produtor."*
 > Esse projeto nasceu para dar clareza a esse custo.
+>
+> ## 🔗 Acesse o projeto
+
+[freteagro.vercel.app](https://freteagro.vercel.app)
 
 ---
 
